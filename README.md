@@ -1,1 +1,5 @@
 <img width="1702" height="847" alt="image" src="https://github.com/user-attachments/assets/920b2888-184f-4db3-8817-5576379813cf" />
+Dialogue UI: A comic-book style control overlay (dialogue_ui.tscn) parses the branching JSON tree we wrote. The dialogue text is displayed at the bottom of the screen with character name plates, and clickable choices dynamically populate.
+Player Interactions: The Player controller has been updated with a RayCast3D attached to the camera. Look at an NPC (Vinnie) and press Enter to initiate dialogue.
+GameState Manager: An Autoload script (GameState.gd) persistently tracks the player's choices across scenes. It records morality scores (clean vs. corrupt cop points), cash, and inventory flags based on the dialogue tree's effects.
+Cinematic Hit-and-Run: A CutsceneManager script orchestrates the chapter's climax. When you conclude your conversation with Vinnie, control is temporarily seized as a black sedan (a placeholder box mesh) speeds down the street, strikes Elias, and tosses him to the curb. The dialogue system then resumes seamlessly for Elias's dying words.

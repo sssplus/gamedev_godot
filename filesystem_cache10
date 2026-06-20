@@ -1,0 +1,17 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1781964700
+dialogue_tree_chapter1.json::JSON::-1::1781959091::0::1::::<><><>0<>0<><>::
+icon.svg::CompressedTexture2D::2476820129578855966::1781961645::1781961674::1::::<><><>0<>0<>54b81e22cebeee27cc30f658a4367e0d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://data/::1781961675
+city_block.json::JSON::-1::1781961675::0::1::::<><><>0<>0<><>::
+::res://scenes/::1781964024
+dialogue_ui.tscn::PackedScene::-1::1781964024::0::1::::<><><>0<>0<><>::res://scripts/DialogueManager.gd
+main.tscn::PackedScene::-1::1781964151::0::1::::<><><>0<>0<><>::res://scripts/CityGenerator.gd<>res://scenes/player.tscn<>res://scenes/dialogue_ui.tscn<>res://scripts/InteractableNPC.gd<>res://scripts/CutsceneManager.gd
+player.tscn::PackedScene::-1::1781964043::0::1::::<><><>0<>0<><>::res://scripts/Player.gd
+::res://scripts/::1781964103
+CityGenerator.gd::GDScript::541549621012176810::1781959927::0::1::::<>Node3D<><>0<>0<><>::
+CutsceneManager.gd::GDScript::192432197469150827::1781964138::0::1::::<>Node<><>0<>0<><>::
+DialogueManager.gd::GDScript::164668446299565307::1781964123::0::1::::<>Control<><>0<>0<><>::
+GameState.gd::GDScript::865272444449345916::1781963982::0::1::::<>Node<><>0<>0<><>::
+InteractableNPC.gd::GDScript::2522875058917119366::1781964052::0::1::::<>StaticBody3D<><>0<>0<><>::
+Player.gd::GDScript::7154522956062493393::1781964064::0::1::::<>CharacterBody3D<><>0<>0<><>::

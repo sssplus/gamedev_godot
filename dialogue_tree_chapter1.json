@@ -1,0 +1,89 @@
+{
+  "chapter": 1,
+  "title": "The Meter Maid's Lament",
+  "start": "briefing_intro",
+  "characters": {
+    "macready": { "name": "Sgt. \"Bull\" Macready", "color": "#b9433a" },
+    "vinnie": { "name": "Vinnie \"The Weasel\" Scaletta", "color": "#c9a24b" },
+    "elias": { "name": "Elias Vance", "color": "#7fa8c9" },
+    "player": { "name": "Rookie", "color": "#dddddd" }
+  },
+  "nodes": {
+    "briefing_intro": {
+      "scene": "briefing_room",
+      "lines": [
+        { "speaker": "macready", "text": "Listen up, you miserable excuses for city employees. The Mayor wants revenue, which means I want tickets." },
+        { "speaker": "macready", "text": "Especially you, Rookie. You're assigned to the corner of 5th and Main. Keep your head down. Dismissed." }
+      ],
+      "next": "vinnie_encounter"
+    },
+    "vinnie_encounter": {
+      "scene": "fifth_and_main",
+      "objective": "Issue 3 parking tickets",
+      "lines": [
+        { "speaker": "vinnie", "text": "Nice uniform, kid. I'm just waiting for my boss. Be a good little meter maid and look the other way, yeah?", "mood": "smirking" }
+      ],
+      "choices": [
+        {
+          "id": "write_ticket",
+          "label": "Move the car, or I'm writing you up.",
+          "effects": { "morality": 1, "flags": ["enemy_scaletta"] },
+          "next": "vinnie_ticket_result"
+        },
+        {
+          "id": "take_bribe",
+          "label": "I didn't see anything. For a price.",
+          "effects": { "morality": -1, "cash": 50, "flags": ["intel_dockyard"] },
+          "next": "vinnie_bribe_result"
+        },
+        {
+          "id": "intimidate",
+          "label": "Your boss's cannoli is gonna get cold in lockup.",
+          "effects": { "respect": 1 },
+          "next": "vinnie_intimidate_result"
+        }
+      ]
+    },
+    "vinnie_ticket_result": {
+      "lines": [
+        { "speaker": "vinnie", "text": "You got a death wish, Rookie? You know whose car this is?", "mood": "laughing" },
+        { "speaker": "player", "text": "I don't care if it belongs to the Mayor. You're in a crosswalk." },
+        { "speaker": "vinnie", "text": "You're gonna regret this. I memorize faces.", "mood": "snarling" }
+      ],
+      "result": "[Clean Cop +1] [Enemy Made: Scaletta Crime Family]",
+      "next": "the_hit"
+    },
+    "vinnie_bribe_result": {
+      "lines": [
+        { "speaker": "vinnie", "text": "Now you're speaking my language. Smart kid. Go buy yourself a better pair of boots.", "mood": "greasy" },
+        { "speaker": "vinnie", "text": "Just between us... the Falcone boys are planning something big near the docks tonight." }
+      ],
+      "result": "[Corrupt Cop +1] [Cash +$50] [Intelligence Gained: Dockyard Deal]",
+      "next": "the_hit"
+    },
+    "vinnie_intimidate_result": {
+      "lines": [
+        { "speaker": "vinnie", "text": "Alright, alright! Keep your shirt on. I'm moving. But the boss ain't gonna like this.", "mood": "nervous" }
+      ],
+      "result": "[Neutral] [Respect +1]",
+      "next": "the_hit"
+    },
+    "the_hit": {
+      "scene": "fifth_and_main_night",
+      "cutscene": true,
+      "lines": [
+        { "speaker": "elias", "text": "They... they knew. The Commissioner... the contracts...", "mood": "dying" },
+        { "speaker": "player", "text": "Hold on, sir. I'm calling for an ambulance!" },
+        { "speaker": "elias", "text": "Don't trust the brass. Trust no one... follow the money...", "mood": "dying" }
+      ],
+      "effects": { "inventory_add": ["blood_stained_usb_drive"] },
+      "next": "chapter_end"
+    },
+    "chapter_end": {
+      "lines": [
+        { "speaker": "narrator", "text": "The Hitman raises his pistol... then sirens wail. He melts into the shadows. End of Chapter 1." }
+      ],
+      "next": null
+    }
+  }
+}
